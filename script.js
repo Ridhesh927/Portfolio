@@ -1,5 +1,5 @@
 /**
- * RIDHESH MAHAJAN — NEO-BRUTALIST PORTFOLIO
+ * RIDHESH MAHAJAN â€” NEO-BRUTALIST PORTFOLIO
  * Vanilla JavaScript (Zero External Dependencies)
  */
 
@@ -106,7 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     textArea.remove();
                 }
 
-                copyFeedback.textContent = "✓ COPIED TO CLIPBOARD!";
+                copyFeedback.textContent = "âœ“ COPIED TO CLIPBOARD!";
                 copyFeedback.style.color = "#16a34a";
                 copyEmailBtn.style.backgroundColor = "var(--green)";
 
@@ -250,7 +250,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ctx.font = "28px sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText("🦈", 60, sharkY);
+        ctx.fillText("ðŸ¦ˆ", 60, sharkY);
         ctx.restore();
 
         // Floor / Ceiling bounds
@@ -334,7 +334,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         ctx.fillStyle = "#FFFFFF";
         ctx.font = "14px 'JetBrains Mono', monospace";
-        ctx.fillText("SCORE: " + score + " | TAP TO RESTART 🦈", canvas.width / 2, canvas.height / 2 + 20);
+        ctx.fillText("SCORE: " + score + " | TAP TO RESTART ðŸ¦ˆ", canvas.width / 2, canvas.height / 2 + 20);
     }
 
     function openModal() {
@@ -384,168 +384,143 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
+
 /* ==========================================================================
-   YOUTUBE FLOATING MUSIC PLAYER
+   BRUTALIST AI CHATBOX & AUTOMATED MAILING
    ========================================================================== */
-const ytScriptTag = document.createElement('script');
-ytScriptTag.src = "https://www.youtube.com/iframe_api";
-const firstScriptTag = document.getElementsByTagName('script')[0];
-firstScriptTag.parentNode.insertBefore(ytScriptTag, firstScriptTag);
+(function initBrutalistChatbox() {
+    const toggleBtn = document.getElementById('chatbox-toggle');
+    const closeBtn = document.getElementById('chatbox-close');
+    const chatWindow = document.getElementById('chatbox-window');
+    const messagesEl = document.getElementById('chat-messages');
+    const inputForm = document.getElementById('chat-input-form');
+    const inputEl = document.getElementById('chat-input');
+    const cmdBar = document.getElementById('chat-cmd-bar');
+    const mailForm = document.getElementById('chat-mail-form');
+    const mailCancelBtn = document.getElementById('mail-form-cancel');
+    const mailSubmitBtn = document.getElementById('mail-submit-btn');
 
-let ytPlayer;
-let progressInterval;
-const playlistId = 'PLBx2CZQGyFQqwpaWkQPBefluSYsiVpetF';
+    if (!toggleBtn || !chatWindow) return;
 
-// Wait for API to be ready
-window.onYouTubeIframeAPIReady = function() {
-    ytPlayer = new YT.Player('youtube-player-container', {
-        height: '200',
-        width: '200',
-        playerVars: {
-            'playsinline': 1,
-            'listType': 'playlist',
-            'list': playlistId,
-            'autoplay': 0,
-            'controls': 0,
-            'disablekb': 1,
-            'fs': 0,
-            'rel': 0
-        },
-        events: {
-            'onReady': onPlayerReady,
-            'onStateChange': onPlayerStateChange
+    // Optional: Add your free Web3Forms access key here for 1-click background email delivery
+    const WEB3FORMS_KEY = 'fa567bb6-a996-4914-b0bb-6a90323d2e3f';
+    const TARGET_EMAIL = 'ridheshmahajan.despu.cse@gmail.com';
+
+    const PREWRITTEN_RESPONSES = {
+        '/projects': 'Featured builds: <b>Eminence</b> (B2B Freight &amp; IoT Telematics), <b>Proctor Flow</b>, <b>CrewFlow</b>, <b>AI Mentor</b>, and <b>Tomato Disease CV Model</b>. <a href="#projects" style="color:inherit;text-decoration:underline;font-weight:700;">Jump to /02 WORK ↗</a>',
+        '/skills': 'Core Stack: <b>React 19, React Native, Node.js, Express 5, Python, Django, PostgreSQL, MongoDB, Socket.io, AWS</b>, plus AI/ML integrations.',
+        '/internships': '<b>2026 Internships:</b><br>• MERN Stack Intern @ <b>UpToSkills</b><br>• MERN Stack Intern @ <b>Amdox Technologies</b><br>Currently open for SDE &amp; Intern roles!',
+        '/contact': `Direct Email: <code>${TARGET_EMAIL}</code><br>Or run <code>/send-mail</code> to send a message right from here.`
+    };
+
+    function appendMessage(sender, html) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = `chat-msg ${sender === 'user' ? 'user-msg' : 'bot-msg'}`;
+        msgDiv.innerHTML = `<span class="msg-tag">${sender === 'user' ? 'YOU' : 'BOT'}</span><p>${html}</p>`;
+        messagesEl.appendChild(msgDiv);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function handleCommand(rawText) {
+        const text = rawText.trim();
+        if (!text) return;
+
+        appendMessage('user', text);
+        const lower = text.toLowerCase();
+
+        if (lower === '/send-mail' || lower.includes('mail') || lower.includes('email') || lower.includes('contact')) {
+            if (lower === '/contact') {
+                appendMessage('bot', PREWRITTEN_RESPONSES['/contact']);
+                return;
+            }
+            appendMessage('bot', 'Opening automated transmission form below. Fill in your details to reach Ridhesh.');
+            mailForm.hidden = false;
+            return;
         }
-    });
-};
 
-const playBtn = document.getElementById('ctrl-play');
-const prevBtn = document.getElementById('ctrl-prev');
-const nextBtn = document.getElementById('ctrl-next');
-const shuffleBtn = document.getElementById('ctrl-shuffle');
-const loopBtn = document.getElementById('ctrl-loop');
-const progressBarWrapper = document.getElementById('progress-bar-wrapper');
-const progressBarFill = document.getElementById('progress-bar-fill');
-const progressBarThumb = document.getElementById('progress-bar-thumb');
-const timeCurrent = document.getElementById('time-current');
-const timeTotal = document.getElementById('time-total');
-const trackTitle = document.getElementById('track-title');
-const trackArtist = document.getElementById('track-artist');
-const closePlayerBtn = document.getElementById('player-close-btn');
-const floatingPlayer = document.getElementById('floating-music-player');
+        if (PREWRITTEN_RESPONSES[lower]) {
+            appendMessage('bot', PREWRITTEN_RESPONSES[lower]);
+            if (lower === '/projects') {
+                document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+            }
+            return;
+        }
 
-const SVG_PLAY = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>';
-const SVG_PAUSE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>';
-
-let isShuffle = false;
-let isLoop = false;
-
-function onPlayerReady(event) {
-    // Buttons events
-    playBtn.addEventListener('click', () => {
-        if (!ytPlayer || !ytPlayer.getPlayerState) return;
-        const state = ytPlayer.getPlayerState();
-        if (state === YT.PlayerState.PLAYING || state === YT.PlayerState.BUFFERING) {
-            ytPlayer.pauseVideo();
+        if (lower.includes('eminence') || lower.includes('project')) {
+            appendMessage('bot', PREWRITTEN_RESPONSES['/projects']);
+        } else if (lower.includes('skill') || lower.includes('stack') || lower.includes('tech')) {
+            appendMessage('bot', PREWRITTEN_RESPONSES['/skills']);
+        } else if (lower.includes('intern') || lower.includes('2026') || lower.includes('experience')) {
+            appendMessage('bot', PREWRITTEN_RESPONSES['/internships']);
         } else {
-            ytPlayer.playVideo();
-        }
-    });
-
-    prevBtn.addEventListener('click', () => {
-        if (ytPlayer && ytPlayer.previousVideo) ytPlayer.previousVideo();
-    });
-    
-    nextBtn.addEventListener('click', () => {
-        if (ytPlayer && ytPlayer.nextVideo) ytPlayer.nextVideo();
-    });
-    
-    shuffleBtn.addEventListener('click', () => {
-        isShuffle = !isShuffle;
-        if (ytPlayer && ytPlayer.setShuffle) ytPlayer.setShuffle(isShuffle);
-        shuffleBtn.style.color = isShuffle ? 'var(--yellow)' : 'var(--black)';
-    });
-
-    loopBtn.addEventListener('click', () => {
-        isLoop = !isLoop;
-        if (ytPlayer && ytPlayer.setLoop) ytPlayer.setLoop(isLoop);
-        loopBtn.style.color = isLoop ? 'var(--yellow)' : 'var(--black)';
-    });
-    
-    closePlayerBtn.addEventListener('click', () => {
-        floatingPlayer.style.display = 'none';
-        if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo();
-    });
-
-    // Progress bar interactions
-    progressBarWrapper.addEventListener('click', (e) => {
-        if (!ytPlayer || !ytPlayer.getDuration) return;
-        const rect = progressBarWrapper.getBoundingClientRect();
-        const pos = (e.clientX - rect.left) / rect.width;
-        ytPlayer.seekTo(pos * ytPlayer.getDuration(), true);
-    });
-}
-
-function onPlayerStateChange(event) {
-    if (event.data === YT.PlayerState.PLAYING) {
-        playBtn.innerHTML = SVG_PAUSE;
-        startProgressInterval();
-        updateTrackInfo();
-    } else {
-        playBtn.innerHTML = SVG_PLAY;
-        stopProgressInterval();
-    }
-
-    // When the video ends, YouTube should automatically go to the next in playlist.
-    // If it gets stuck in ENDED, force it to next video.
-    if (event.data === YT.PlayerState.ENDED) {
-        if (ytPlayer && ytPlayer.nextVideo) {
-            ytPlayer.nextVideo();
+            appendMessage('bot', 'Try one of the quick commands: <code>/projects</code>, <code>/skills</code>, <code>/internships</code>, <code>/contact</code>, or <code>/send-mail</code>.');
         }
     }
-}
 
-function updateTrackInfo() {
-    const data = ytPlayer.getVideoData();
-    if (data && data.title) {
-        // Handle common format "Artist - Song Title"
-        const parts = data.title.split(' - ');
-        if (parts.length >= 2) {
-            trackArtist.innerText = parts[0].trim();
-            trackTitle.innerText = parts.slice(1).join(' - ').trim();
+    toggleBtn.addEventListener('click', () => {
+        chatWindow.hidden = !chatWindow.hidden;
+    });
+
+    closeBtn.addEventListener('click', () => {
+        chatWindow.hidden = true;
+    });
+
+    cmdBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('.cmd-chip');
+        if (btn) handleCommand(btn.dataset.cmd);
+    });
+
+    inputForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        handleCommand(inputEl.value);
+        inputEl.value = '';
+    });
+
+    mailCancelBtn.addEventListener('click', () => {
+        mailForm.hidden = true;
+    });
+
+    mailForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('mail-name').value.trim();
+        const email = document.getElementById('mail-email').value.trim();
+        const message = document.getElementById('mail-message').value.trim();
+
+        if (WEB3FORMS_KEY) {
+            mailSubmitBtn.disabled = true;
+            mailSubmitBtn.textContent = 'SENDING...';
+            try {
+                const res = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify({
+                        access_key: WEB3FORMS_KEY,
+                        name,
+                        email,
+                        message,
+                        subject: `Portfolio Contact from ${name}`
+                    })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    appendMessage('bot', 'Transmission sent successfully! Ridhesh will get back to you soon.');
+                    mailForm.reset();
+                    mailForm.hidden = true;
+                } else {
+                    throw new Error('Submission failed');
+                }
+            } catch {
+                appendMessage('bot', `Could not auto-send. Opening your mail client to <code>${TARGET_EMAIL}</code>...`);
+                window.location.href = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent('Portfolio Contact from ' + name)}&body=${encodeURIComponent(message + '\n\nFrom: ' + name + ' (' + email + ')')}`;
+            } finally {
+                mailSubmitBtn.disabled = false;
+                mailSubmitBtn.textContent = 'SEND TRANSMISSION ↗';
+            }
         } else {
-            trackTitle.innerText = data.title;
-            trackArtist.innerText = data.author || 'YouTube Playlist';
+            appendMessage('bot', `Opening your mail client to send to <code>${TARGET_EMAIL}</code>...`);
+            window.location.href = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent('Portfolio Contact from ' + name)}&body=${encodeURIComponent(message + '\n\nFrom: ' + name + ' (' + email + ')')}`;
+            mailForm.reset();
+            mailForm.hidden = true;
         }
-    }
-}
-
-function startProgressInterval() {
-    if (progressInterval) clearInterval(progressInterval);
-    progressInterval = setInterval(updateProgress, 500);
-}
-
-function stopProgressInterval() {
-    if (progressInterval) clearInterval(progressInterval);
-}
-
-function formatTime(seconds) {
-    if (!seconds || isNaN(seconds)) return '0:00';
-    const m = Math.floor(seconds / 60);
-    const s = Math.floor(seconds % 60);
-    return `${m}:${s < 10 ? '0' : ''}${s}`;
-}
-
-function updateProgress() {
-    if (!ytPlayer || !ytPlayer.getCurrentTime) return;
-    const current = ytPlayer.getCurrentTime();
-    const duration = ytPlayer.getDuration();
-    
-    if (duration > 0) {
-        const percentage = (current / duration) * 100;
-        progressBarFill.style.width = `${percentage}%`;
-        progressBarThumb.style.left = `${percentage}%`;
-        
-        timeCurrent.innerText = formatTime(current);
-        timeTotal.innerText = formatTime(duration);
-    }
-}
+    });
+})();
