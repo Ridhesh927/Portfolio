@@ -1781,6 +1781,10 @@ h1, h2, h3, h4, h5 {
 }
 
 @media (max-width: 1100px) {
+    .shape-square {
+        display: none;
+    }
+
     .hero-layout-grid {
         grid-template-columns: 1fr;
         gap: 2.5rem;
